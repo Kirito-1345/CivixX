@@ -4,7 +4,7 @@ CivixX ist eine interaktive Karte für Bildungseinrichtungen in und um Leipzig. 
 
 ## Funktionen
 
-- Interaktive Karte von Leipzig mit Schulen, Hochschulen, Bibliotheken, Weiterbildung und Kitas
+- Interaktive Karte von Leipzig mit Schulen, Hochschulen, Bibliotheken, Weiterbildung und Kitas (derzeit 11 von Hand gepflegte Einrichtungen)
 - Filter nach Kategorie und Textsuche in der Liste
 - Adresssuche in Leipzig und Umgebung, Liste sortiert nach Entfernung
 - Standortanzeige über den Browser oder eigener Startpunkt per Klick auf die Karte
@@ -45,6 +45,12 @@ npm run preview
 ```
 
 Die App nutzt Pfade wie `/datenschutz`. Der Webserver muss unbekannte Pfade deshalb auf `index.html` umleiten.
+
+- Vercel: `dist-react/vercel.json` enthält diese Umleitung und Sicherheits-Header (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, Schutz vor Einbetten in fremde Seiten).
+- Andere Hoster: dieselbe Umleitung und dieselben Header dort einrichten.
+- Der Produktions-Build setzt eine Content Security Policy als `<meta>`-Tag (siehe `dist-react/vite.config.js`). Wer einen neuen externen Dienst einbindet, muss ihn dort freigeben.
+
+Der öffentliche OSRM-Server ist ein Demo-Dienst ohne Verfügbarkeitszusage und nur für geringe Last gedacht. Für einen Betrieb mit vielen Nutzenden einen eigenen OSRM-Server oder einen kommerziellen Routing-Dienst verwenden und die URL in `dist-react/src/lib/services.js` anpassen.
 
 ## Hinweise
 
